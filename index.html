@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Firas Fun Learn 🌈</title>
+  <style>
+    :root {
+      --sky-top: #7ee8fa;
+      --sky-bottom: #eec0c6;
+      --card-bg: #ffffff;
+      --sun-yellow: #ffcb3d;
+      --sun-dark: #d99b00;
+      --berry-pink: #ff6b8b;
+      --berry-dark: #d64565;
+      --mint-green: #4cd97b;
+      --mint-dark: #28a754;
+      --ocean-blue: #4ea8de;
+      --ocean-dark: #2b7bb0;
+      --grape-purple: #9b5de5;
+      --grape-dark: #7439be;
+      --text-dark: #2b2d42;
+      --text-muted: #5c6378;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI Rounded', 'Segoe UI', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #a8edea 0%, #fed6e3 50%, #fff1a8 100%);
+      color: var(--text-dark);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 18px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 840px;
+      background: var(--card-bg);
+      border: 6px solid #ffffff;
+      border-radius: 34px;
+      box-shadow: 0 16px 36px rgba(43, 45, 66, 0.15);
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Rainbow Top Strip */
+    .rainbow-bar {
+      height: 12px;
+      width: 100%;
+      background: linear-gradient(
+        90deg,
+        #ff6b8b 0%,
+        #ffcb3d 25%,
+        #4cd97b 50%,
+        #4ea8de 75%,
+        #9b5de5 100%
+      );
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    .screen {
+      display: none;
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Top Header */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+      margin-bottom: 20px;
+    }
+
+    .brand-pill {
+      background: linear-gradient(135deg, #ff6b8b, #ff9671);
+      color: #ffffff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      box-shadow: 0 4px 0 #d64565;
+    }
+
+    .star-pill {
+      background: #fff5cc;
+      color: #9e6b00;
+      border: 3px solid var(--sun-yellow);
+      padding: 7px 18px;
+      border-radius: 999px;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    /* Start Screen */
+    .hero-box {
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    .mascot {
+      font-size: 4.5rem;
+      display: inline-block;
+      animation: bounce 2s infinite;
+      margin-bottom: 8px;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .hero-title {
+      font-size: 2.3rem;
+      color: var(--grape-purple);
+      text-shadow: 2px 2px 0 #f3e5ff;
+      margin-bottom: 8px;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .topic-card {
+      width: 100%;
+      background: #f8f9ff;
+      border: 3px solid #dce3f9;
+      border-radius: 22px;
+      padding: 16px 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+      color: var(--text-dark);
+    }
+
+    .topic-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .topic-card.selected {
+      background: #fff8db;
+      border-color: var(--sun-yellow);
+      box
