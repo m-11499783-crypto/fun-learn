@@ -171,4 +171,541 @@
     .topic-card.selected {
       background: #fff8db;
       border-color: var(--sun-yellow);
-      box
+      box-shadow: 0 6px 0 var(--sun-dark);
+      transform: translateY(-3px);
+    }
+
+    .topic-emoji {
+      font-size: 2.4rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .topic-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      display: block;
+    }
+
+    /* Chunky Kid-Friendly Buttons */
+    .btn-play {
+      background: var(--mint-green);
+      color: #ffffff;
+      border: none;
+      padding: 16px 36px;
+      border-radius: 999px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 0 var(--mint-dark);
+      transition: all 0.15s;
+    }
+
+    .btn-play:hover {
+      filter: brightness(1.04);
+      transform: translateY(-2px);
+    }
+
+    .btn-play:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--mint-dark);
+    }
+
+    .btn-back {
+      background: #edf2f7;
+      color: var(--text-dark);
+      border: none;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #cbd5e0;
+    }
+
+    .btn-next {
+      background: var(--grape-purple);
+      color: #ffffff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--grape-dark);
+      display: none;
+    }
+
+    .btn-next.show {
+      display: inline-block;
+    }
+
+    .btn-speak {
+      background: var(--ocean-blue);
+      color: #ffffff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--ocean-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .btn-speak:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--ocean-dark);
+    }
+
+    /* Quest Area */
+    .quest-meta {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-size: 0.98rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 16px;
+      background: #edf2f7;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      border: 2px solid #e2e8f0;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff6b8b, #ffcb3d, #4cd97b);
+      transition: width 0.4s ease;
+    }
+
+    .question-card {
+      background: #f4f9ff;
+      border: 4px solid #bee3f8;
+      border-radius: 26px;
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .q-emoji {
+      font-size: 4rem;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .q-text {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.4;
+    }
+
+    .answers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .answer-btn {
+      background: #ffffff;
+      border: 4px solid #e2e8f0;
+      border-radius: 22px;
+      padding: 18px 16px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      cursor: pointer;
+      box-shadow: 0 5px 0 #cbd5e0;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .answer-btn:hover:not(:disabled) {
+      background: #fffbeb;
+      border-color: var(--sun-yellow);
+      box-shadow: 0 5px 0 var(--sun-dark);
+      transform: translateY(-2px);
+    }
+
+    .answer-btn.correct {
+      background: #d4f8e1;
+      border-color: var(--mint-green);
+      box-shadow: 0 5px 0 var(--mint-dark);
+      color: #166534;
+    }
+
+    .answer-btn.wrong {
+      background: #ffe4e6;
+      border-color: var(--berry-pink);
+      box-shadow: 0 5px 0 var(--berry-dark);
+      color: #9f1239;
+    }
+
+    .answer-btn:disabled {
+      cursor: default;
+    }
+
+    .feedback-banner {
+      display: none;
+      text-align: center;
+      padding: 16px;
+      border-radius: 20px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .feedback-banner.show {
+      display: block;
+      animation: popIn 0.25s ease;
+    }
+
+    .feedback-banner.good {
+      background: #d4f8e1;
+      color: #166534;
+      border: 3px solid var(--mint-green);
+    }
+
+    .feedback-banner.try {
+      background: #fff5cc;
+      color: #9e6b00;
+      border: 3px solid var(--sun-yellow);
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* End Screen */
+    .win-box {
+      text-align: center;
+      padding: 16px 0;
+    }
+
+    .trophy {
+      font-size: 5rem;
+      display: inline-block;
+      animation: bounce 1.8s infinite;
+      margin-bottom: 10px;
+    }
+
+    .win-title {
+      font-size: 2.1rem;
+      color: var(--grape-purple);
+      margin-bottom: 8px;
+    }
+
+    .win-sub {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+    }
+
+    .star-jar {
+      background: #fff8db;
+      border: 4px dashed var(--sun-yellow);
+      border-radius: 24px;
+      padding: 18px;
+      margin: 20px auto;
+      max-width: 480px;
+      font-size: 1.5rem;
+      letter-spacing: 4px;
+      word-wrap: break-word;
+    }
+
+    @media (max-width: 550px) {
+      .app-shell { padding: 18px; }
+      .hero-title { font-size: 1.8rem; }
+      .q-text { font-size: 1.2rem; }
+      .answer-btn { font-size: 1.05rem; padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="app-shell">
+    <div class="rainbow-bar"></div>
+
+    <header class="top-bar">
+      <div class="brand-pill">🌈 Firas Fun Learn</div>
+      <div class="star-pill">⭐ <span id="starCount">0</span> Stars</div>
+    </header>
+
+    <!-- START SCREEN -->
+    <section id="startScreen" class="screen active">
+      <div class="hero-box">
+        <div class="mascot">🦁</div>
+        <h1 class="hero-title">Welcome to Firas Fun Learn!</h1>
+        <p class="hero-sub">Pick a fun world and collect golden stars! ⭐</p>
+
+        <div class="topic-grid" id="topicGrid">
+          <button type="button" class="topic-card selected" data-topic="all">
+            <span class="topic-emoji">🎪</span>
+            <span class="topic-name">All 20 Fun Questions!</span>
+          </button>
+          <button type="button" class="topic-card" data-topic="animals">
+            <span class="topic-emoji">🐸</span>
+            <span class="topic-name">Animals & Nature</span>
+          </button>
+          <button type="button" class="topic-card" data-topic="colours">
+            <span class="topic-emoji">🎨</span>
+            <span class="topic-name">Colours & Shapes</span>
+          </button>
+          <button type="button" class="topic-card" data-topic="feelings">
+            <span class="topic-emoji">🥳</span>
+            <span class="topic-name">Feelings & Actions</span>
+          </button>
+        </div>
+
+        <button type="button" class="btn-play" id="startBtn">▶ Start Adventure!</button>
+      </div>
+    </section>
+
+    <!-- QUEST SCREEN -->
+    <section id="questScreen" class="screen">
+      <div class="quest-meta">
+        <span id="qCounter">Question 1 of 20</span>
+        <span id="qTopicLabel">🎪 All 20 Fun Questions</span>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <div class="question-card">
+        <span class="q-emoji" id="qEmoji">🐸</span>
+        <div class="q-text" id="qText">Loading question...</div>
+        <button type="button" class="btn-speak" id="speakBtn">🔊 Listen</button>
+      </div>
+
+      <div class="answers-grid" id="answersGrid"></div>
+
+      <div class="feedback-banner" id="feedbackBanner"></div>
+
+      <div class="footer-row">
+        <button type="button" class="btn-back" id="backToMenuBtn">🏠 Worlds</button>
+        <button type="button" class="btn-next" id="nextBtn">Next Question ➜</button>
+      </div>
+    </section>
+
+    <!-- END SCREEN -->
+    <section id="winScreen" class="screen">
+      <div class="win-box">
+        <div class="trophy">🏆</div>
+        <h2 class="win-title">Awesome Job, Firas!</h2>
+        <p class="win-sub" id="finalScoreText">You collected stars!</p>
+
+        <div class="star-jar" id="starJar">⭐</div>
+
+        <button type="button" class="btn-play" id="playAgainBtn">🔄 Play Again</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const questionBank = [
+      // Animals & Nature (7 questions)
+      { topic: "animals", emoji: "🐸", q: "Which animal says 'ribbit' and likes to jump?", options: ["Frog", "Cow", "Fish", "Bear"], answer: 0 },
+      { topic: "animals", emoji: "🐝", q: "Which little insect makes sweet honey?", options: ["Spider", "Bee", "Crab", "Owl"], answer: 1 },
+      { topic: "animals", emoji: "☀️", q: "What shines bright in the sky during the day?", options: ["Moon", "Star", "Sun", "Cloud"], answer: 2 },
+      { topic: "animals", emoji: "🐟", q: "Where does a fish love to swim?", options: ["Tree", "Water", "Sand", "Sky"], answer: 1 },
+      { topic: "animals", emoji: "🐘", q: "Which animal has a very long trunk?", options: ["Elephant", "Duck", "Cat", "Rabbit"], answer: 0 },
+      { topic: "animals", emoji: "🌧️", q: "What falls down from dark clouds in the sky?", options: ["Snowball", "Rain", "Leaf", "Rock"], answer: 1 },
+      { topic: "animals", emoji: "🦉", q: "Which bird is famous for waking up at night?", options: ["Chicken", "Penguin", "Owl", "Swan"], answer: 2 },
+
+      // Colours & Shapes (7 questions)
+      { topic: "colours", emoji: "🍌", q: "What colour is a ripe banana?", options: ["Blue", "Yellow", "Purple", "Black"], answer: 1 },
+      { topic: "colours", emoji: "🍓", q: "What colour is a sweet strawberry?", options: ["Red", "Grey", "Navy", "Brown"], answer: 0 },
+      { topic: "colours", emoji: "⚽", q: "What shape is a round ball?", options: ["Square", "Triangle", "Circle", "Rectangle"], answer: 2 },
+      { topic: "colours", emoji: "🔺", q: "How many sides does a triangle have?", options: ["Two", "Three", "Four", "Five"], answer: 1 },
+      { topic: "colours", emoji: "🥦", q: "What colour is broccoli?", options: ["Green", "Pink", "White", "Orange"], answer: 0 },
+      { topic: "colours", emoji: "🟦", q: "What shape has four equal sides like a box?", options: ["Circle", "Star", "Square", "Heart"], answer: 2 },
+      { topic: "colours", emoji: "🍊", q: "An orange fruit has the same name as which colour?", options: ["Orange", "Pink", "Gold", "Silver"], answer: 0 },
+
+      // Feelings & Actions (6 questions)
+      { topic: "feelings", emoji: "😄", q: "How do you feel when you get a fun toy?", options: ["Sleepy", "Happy", "Hungry", "Angry"], answer: 1 },
+      { topic: "feelings", emoji: "🏃", q: "What are you doing when you move your legs fast?", options: ["Running", "Sleeping", "Eating", "Reading"], answer: 0 },
+      { topic: "feelings", emoji: "🥱", q: "When do you feel sleepy and yawn?", options: ["Bedtime", "Jump time", "Paint time", "Swim time"], answer: 0 },
+      { topic: "feelings", emoji: "🍽️", q: "What do we do when our tummy feels hungry?", options: ["Eat food", "Fly away", "Hide shoes", "Close eyes"], answer: 0 },
+      { topic: "feelings", emoji: "🎨", q: "What do you use a brush for in art class?", options: ["Painting", "Brushing teeth", "Sweeping", "Cooking"], answer: 0 },
+      { topic: "feelings", emoji: "👋", q: "What do we do with our hand to say hello?", options: ["Wave", "Kick", "Sneeze", "Nap"], answer: 0 }
+    ];
+
+    let selectedTopic = "all";
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let totalStars = 0;
+    let sessionStars = 0;
+    let answeredCurrent = false;
+
+    const starCountEl = document.getElementById("starCount");
+    const startScreen = document.getElementById("startScreen");
+    const questScreen = document.getElementById("questScreen");
+    const winScreen = document.getElementById("winScreen");
+    const topicCards = document.querySelectorAll(".topic-card");
+    const startBtn = document.getElementById("startBtn");
+    const qCounterEl = document.getElementById("qCounter");
+    const qTopicLabelEl = document.getElementById("qTopicLabel");
+    const progressBarEl = document.getElementById("progressBar");
+    const qEmojiEl = document.getElementById("qEmoji");
+    const qTextEl = document.getElementById("qText");
+    const speakBtn = document.getElementById("speakBtn");
+    const answersGridEl = document.getElementById("answersGrid");
+    const feedbackBannerEl = document.getElementById("feedbackBanner");
+    const backToMenuBtn = document.getElementById("backToMenuBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const finalScoreTextEl = document.getElementById("finalScoreText");
+    const starJarEl = document.getElementById("starJar");
+    const playAgainBtn = document.getElementById("playAgainBtn");
+
+    function showScreen(target) {
+      [startScreen, questScreen, winScreen].forEach(s => s.classList.remove("active"));
+      target.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function speakText(text) {
+      try {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "en-US";
+        utter.rate = 0.92;
+        utter.pitch = 1.15;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    topicCards.forEach(card => {
+      card.addEventListener("click", () => {
+        topicCards.forEach(c => c.classList.remove("selected"));
+        card.classList.add("selected");
+        selectedTopic = card.dataset.topic || "all";
+      });
+    });
+
+    function getTopicLabel(topic) {
+      if (topic === "animals") return "🐸 Animals & Nature";
+      if (topic === "colours") return "🎨 Colours & Shapes";
+      if (topic === "feelings") return "🥳 Feelings & Actions";
+      return "🎪 All 20 Fun Questions";
+    }
+
+    function startQuiz() {
+      sessionStars = 0;
+      currentIndex = 0;
+
+      activeQuestions = selectedTopic === "all"
+        ? [...questionBank]
+        : questionBank.filter(item => item.topic === selectedTopic);
+
+      qTopicLabelEl.textContent = getTopicLabel(selectedTopic);
+      showScreen(questScreen);
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      answeredCurrent = false;
+      const item = activeQuestions[currentIndex];
+      const total = activeQuestions.length;
+
+      qCounterEl.textContent = `Question ${currentIndex + 1} of ${total}`;
+      progressBarEl.style.width = `${(currentIndex / total) * 100}%`;
+      qEmojiEl.textContent = item.emoji;
+      qTextEl.textContent = item.q;
+
+      feedbackBannerEl.className = "feedback-banner";
+      feedbackBannerEl.textContent = "";
+      nextBtn.classList.remove("show");
+
+      answersGridEl.innerHTML = "";
+      item.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "answer-btn";
+        btn.textContent = optText;
+        btn.addEventListener("click", () => handleAnswer(idx, btn));
+        answersGridEl.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(selectedIdx, clickedBtn) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      const item = activeQuestions[currentIndex];
+      const allBtns = answersGridEl.querySelectorAll(".answer-btn");
+      allBtns.forEach(b => (b.disabled = true));
+
+      if (selectedIdx === item.answer) {
+        clickedBtn.classList.add("correct");
+        totalStars += 1;
+        sessionStars += 1;
+        starCountEl.textContent = totalStars;
+        feedbackBannerEl.textContent = "🎉 Yay! Great job! You got +1 Star! ⭐";
+        feedbackBannerEl.className = "feedback-banner show good";
+        speakText(`Yay! ${item.options[item.answer]} is right!`);
+      } else {
+        clickedBtn.classList.add("wrong");
+        allBtns[item.answer].classList.add("correct");
+        feedbackBannerEl.textContent = `💡 Nice try! The right answer is "${item.options[item.answer]}".`;
+        feedbackBannerEl.className = "feedback-banner show try";
+        speakText(`Good try! The answer is ${item.options[item.answer]}.`);
+      }
+
+      nextBtn.textContent =
+        currentIndex === activeQuestions.length - 1 ? "See My Stars 🏆" : "Next Question ➜";
+      nextBtn.classList.add("show");
+    }
+
+    function goNext() {
+      currentIndex++;
+      if (currentIndex < activeQuestions.length) {
+        renderQuestion();
+      } else {
+        progressBarEl.style.width = "100%";
+        showWinScreen();
+      }
+    }
+
+    function showWinScreen() {
+      const totalQ = activeQuestions.length;
+      finalScoreTextEl.textContent = `You earned ${sessionStars} out of ${totalQ} stars in this round!`;
+      starJarEl.textContent = sessionStars > 0 ? "⭐".repeat(sessionStars) : "🌟 Keep trying!";
+      showScreen(winScreen);
+      speakText(`Awesome job Firas! You earned ${sessionStars} stars!`);
+    }
+
+    startBtn.addEventListener("click", startQuiz);
+    speakBtn.addEventListener("click", () => {
+      if (!activeQuestions[currentIndex]) return;
+      speakText(`${qTextEl.textContent}. Choices are: ${activeQuestions[currentIndex].options.join(", ")}`);
+    });
+    nextBtn.addEventListener("click", goNext);
+    backToMenuBtn.addEventListener("click", () => {
+      try { window.speechSynthesis?.cancel(); } catch (e) {}
+      showScreen(startScreen);
+    });
+    playAgainBtn.addEventListener("click", startQuiz);
+  </script>
+</body>
+</html>
